@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'self'; script-src 'self'; img-src blob: data:; connect-src 'none'; form-action 'none'; base-uri 'none'"
+    />
+    <title>Просмотр файлов</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="pdf.js"></script>
+    <script defer src="pdf.worker.js"></script>
+    <script defer src="script.js"></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <button id="back" aria-label="К списку документов"></button>
+        <h1>Просмотр файла</h1>
+        <button id="help" aria-label="О просмотре"></button>
+      </header>
+      <section id="list" hidden>
+        <input
+          type="search"
+          placeholder="Поиск по документам"
+          aria-label="Поиск по документам"
+        />
+        <div id="rows"></div>
+        <p>Выбранные файлы доступны только до перезагрузки страницы.</p>
+      </section>
+      <section id="viewer">
+        <nav>
+          <button aria-pressed="true">Документ</button
+          ><button aria-pressed="false">Сведения</button>
+        </nav>
+        <div class="caption">
+          <span id="lock"></span><span id="category">Просмотр файла</span
+          ><i></i> <span id="count"></span>
+        </div>
+        <div id="pages"></div>
+        <section id="details" hidden></section>
+        <p id="status" role="status"></p>
+      </section>
+      <footer><button id="add"></button><button id="share"></button></footer>
+    </main>
+    <input
+      type="file"
+      id="file"
+      accept=".pdf,application/pdf,image/jpeg,image/png,image/webp,image/heic,image/heif"
+      hidden
+    />
+    <dialog>
+      <h2>Просмотр файла</h2>
+      <p>
+        Это просмотрщик фотографий и PDF. Он не подтверждает личность и не
+        связан с банком или государственными сервисами.
+      </p>
+      <p>
+        Файлы остаются в памяти вкладки до обновления страницы. При отправке
+        передаётся весь исходный файл. Проверь содержимое и получателя.
+      </p>
+      <form method="dialog"><button>Понятно</button></form>
+    </dialog>
+  </body>
+</html>
