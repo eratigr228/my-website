@@ -90,7 +90,7 @@ function release(f) {
 function render() {
   $("#list").hidden = !!doc;
   $("#viewer").hidden = $("footer").hidden = $("#back").hidden = !doc;
-  $("h1").textContent = doc ? "Просмотр файла" : "Мои документы";
+  $("h1").textContent = doc ? "Удостоверение личности" : "Мои документы";
   $("header").style.gridTemplateColumns = doc ? "" : "1fr 42px";
   if (!doc) {
     list();
