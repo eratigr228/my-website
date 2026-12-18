@@ -187,10 +187,10 @@ function render() {
     a.remove();
   };
   statusEl.textContent = busy
-    ? "Открываем файл…"
+    ? "."
     : f
-      ? "Выбран весь файл. После обновления он исчезнет из просмотра."
-      : "";
+      ? "."
+      : ".";
 }
 async function draw(pdf, n) {
   const page = await pdf.getPage(n);
